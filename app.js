@@ -317,7 +317,12 @@ function onVote(settingId, value, roundIndex) {
   state.userVotes[settingId] = value;
   saveVotes();
 
-  // Send to Firebase
+  // Optimistic local update so bars render immediately
+  if (!state.liveResults[settingId]) state.liveResults[settingId] = {};
+  state.liveResults[settingId][value] = (state.liveResults[settingId][value] || 0) + 1;
+  state.totalVotes++;
+
+  // Send to Firebase (listener will overwrite with authoritative data)
   castVote(settingId, value);
 
   // K.O. flash
@@ -397,11 +402,10 @@ function renderResultsForSetting(setting) {
     `;
     container.appendChild(row);
 
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        row.querySelector('.result-bar').style.width = `${Math.max(pct, 2)}%`;
-      });
-    });
+    // Delay to ensure the element is laid out before animating
+    setTimeout(() => {
+      row.querySelector('.result-bar').style.width = `${Math.max(pct, 2)}%`;
+    }, 50);
   });
 }
 

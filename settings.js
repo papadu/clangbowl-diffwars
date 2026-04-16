@@ -1,50 +1,11 @@
 // ClangBowl: Diffwars -- All 25 clang-format settings with fighter names and code samples
 // Each code sample is pre-formatted to match what clang-format would produce for that option.
+// Ordered: 2-option rounds first, then 3-option, then 4-option (BreakBeforeBraces finale)
 
 const SETTINGS = [
-  {
-    id: "IndentWidth",
-    name: "Indent Width",
-    battleCry: "How deep do you indent? Choose wisely. There is no going back.",
-    options: [
-      {
-        value: "2",
-        label: "The Minimalist",
-        code:
-`class Logger {
-  void log(const std::string& msg) {
-    if (!msg.empty()) {
-      std::cout << msg << std::endl;
-    }
-  }
-};`
-      },
-      {
-        value: "4",
-        label: "The Classic",
-        code:
-`class Logger {
-    void log(const std::string& msg) {
-        if (!msg.empty()) {
-            std::cout << msg << std::endl;
-        }
-    }
-};`
-      },
-      {
-        value: "8",
-        label: "The Kernel Warrior",
-        code:
-`class Logger {
-        void log(const std::string& msg) {
-                if (!msg.empty()) {
-                        std::cout << msg << std::endl;
-                }
-        }
-};`
-      }
-    ]
-  },
+  // ============================================================
+  // 2 FIGHTERS -- The Duels
+  // ============================================================
 
   {
     id: "UseTab",
@@ -79,145 +40,6 @@ const SETTINGS = [
   },
 
   {
-    id: "ColumnLimit",
-    name: "Column Limit",
-    battleCry: "How wide is your battlefield? Every character counts.",
-    options: [
-      {
-        value: "80",
-        label: "The Traditionalist",
-        code:
-`auto result = database.query(
-    tableName, primaryKey, columnList,
-    filterExpression, sortOrder,
-    pageSize, offsetValue);`
-      },
-      {
-        value: "100",
-        label: "The Modernist",
-        code:
-`auto result = database.query(tableName, primaryKey, columnList,
-                              filterExpression, sortOrder,
-                              pageSize, offsetValue);`
-      },
-      {
-        value: "120",
-        label: "The Ultrawide",
-        code:
-`auto result = database.query(tableName, primaryKey, columnList, filterExpression, sortOrder,
-                              pageSize, offsetValue);`
-      }
-    ]
-  },
-
-  {
-    id: "BreakBeforeBraces",
-    name: "Break Before Braces",
-    battleCry: "Where do the braces go? Friendships have ended over less.",
-    options: [
-      {
-        value: "Attach",
-        label: "The Attacher",
-        code:
-`class Engine {
-  void start() {
-    if (fuel > 0) {
-      ignite();
-    } else {
-      refuel();
-    }
-  }
-};`
-      },
-      {
-        value: "Allman",
-        label: "The Allman",
-        code:
-`class Engine
-{
-  void start()
-  {
-    if (fuel > 0)
-    {
-      ignite();
-    }
-    else
-    {
-      refuel();
-    }
-  }
-};`
-      },
-      {
-        value: "Stroustrup",
-        label: "The Stroustrup",
-        code:
-`class Engine {
-  void start()
-  {
-    if (fuel > 0) {
-      ignite();
-    }
-    else {
-      refuel();
-    }
-  }
-};`
-      },
-      {
-        value: "Linux",
-        label: "The Penguin",
-        code:
-`class Engine {
-  void start()
-  {
-    if (fuel > 0) {
-      ignite();
-    } else {
-      refuel();
-    }
-  }
-};`
-      }
-    ]
-  },
-
-  {
-    id: "PointerAlignment",
-    name: "Pointer Alignment",
-    battleCry: "int* p or int *p? The pointer points at YOU.",
-    options: [
-      {
-        value: "Left",
-        label: "The Type Hugger",
-        code:
-`int* count = nullptr;
-const std::string* name = getName();
-char* buffer = allocate(1024);
-void* data = reinterpret_cast<void*>(ptr);`
-      },
-      {
-        value: "Right",
-        label: "The Name Hugger",
-        code:
-`int *count = nullptr;
-const std::string *name = getName();
-char *buffer = allocate(1024);
-void *data = reinterpret_cast<void *>(ptr);`
-      },
-      {
-        value: "Middle",
-        label: "The Centrist",
-        code:
-`int * count = nullptr;
-const std::string * name = getName();
-char * buffer = allocate(1024);
-void * data = reinterpret_cast<void *>(ptr);`
-      }
-    ]
-  },
-
-  {
     id: "ReferenceAlignment",
     name: "Reference Alignment",
     battleCry: "The reference must bind somewhere. Left or right. No middle ground.",
@@ -243,54 +65,6 @@ void * data = reinterpret_cast<void *>(ptr);`
     const auto &first = input.front();
     auto &last = output.back();
 }`
-      }
-    ]
-  },
-
-  {
-    id: "AllowShortFunctionsOnASingleLine",
-    name: "Short Functions on Single Line",
-    battleCry: "One line or three? The getters demand an answer.",
-    options: [
-      {
-        value: "None",
-        label: "The Expander",
-        code:
-`class Widget {
-    int width() {
-        return width_;
-    }
-    int height() {
-        return height_;
-    }
-    bool empty() {
-        return size_ == 0;
-    }
-};`
-      },
-      {
-        value: "All",
-        label: "The Compressor",
-        code:
-`class Widget {
-    int width() { return width_; }
-    int height() { return height_; }
-    bool empty() { return size_ == 0; }
-};`
-      },
-      {
-        value: "Empty",
-        label: "The Pragmatist",
-        code:
-`class Widget {
-    int width() {
-        return width_;
-    }
-    int height() {
-        return height_;
-    }
-    void reset() {}
-};`
       }
     ]
   },
@@ -499,6 +273,360 @@ std::vector<int> data;`
   },
 
   {
+    id: "AlignOperands",
+    name: "Align Operands",
+    battleCry: "Multi-line expressions. Do the operators line up or let go?",
+    options: [
+      {
+        value: "DontAlign",
+        label: "The Freeform",
+        code:
+`bool isVisible =
+    position.x >= viewport.left &&
+    position.x <= viewport.right &&
+    position.y >= viewport.top &&
+    position.y <= viewport.bottom;`
+      },
+      {
+        value: "Align",
+        label: "The Lockstep",
+        code:
+`bool isVisible =
+    position.x >= viewport.left &&
+    position.x <= viewport.right &&
+    position.y >= viewport.top &&
+    position.y <= viewport.bottom;`
+      }
+    ]
+  },
+
+  {
+    id: "BreakBeforeTernaryOperators",
+    name: "Break Before Ternary Operators",
+    battleCry: "The ternary splits. Does the question mark lead or follow?",
+    options: [
+      {
+        value: "true",
+        label: "The Leader",
+        code:
+`auto result = isReady()
+                  ? computeResult(data)
+                  : getDefault();
+
+auto color = score > 90
+                 ? Color::Gold
+                 : score > 50
+                       ? Color::Silver
+                       : Color::Bronze;`
+      },
+      {
+        value: "false",
+        label: "The Trailer",
+        code:
+`auto result = isReady() ?
+                  computeResult(data) :
+                  getDefault();
+
+auto color = score > 90 ?
+                 Color::Gold :
+                 score > 50 ?
+                     Color::Silver :
+                     Color::Bronze;`
+      }
+    ]
+  },
+
+  {
+    id: "SortIncludes",
+    name: "Sort Includes",
+    battleCry: "Your includes. Alphabetical discipline or hand-curated order?",
+    options: [
+      {
+        value: "Never",
+        label: "The Curator",
+        code:
+`#include "player.h"
+#include "engine.h"
+#include "world.h"
+#include <memory>
+#include <vector>
+#include <string>
+#include <iostream>
+#include <algorithm>`
+      },
+      {
+        value: "CaseSensitive",
+        label: "The Sorter",
+        code:
+`#include <algorithm>
+#include <iostream>
+#include <memory>
+#include <string>
+#include <vector>
+#include "engine.h"
+#include "player.h"
+#include "world.h"`
+      }
+    ]
+  },
+
+  {
+    id: "SpacesInParentheses",
+    name: "Spaces In Parentheses",
+    battleCry: "Parentheses: cozy or roomy? The spaces within decide.",
+    options: [
+      {
+        value: "false",
+        label: "The Snug",
+        code:
+`void update(int delta) {
+    if (delta > 0) {
+        move(player, delta);
+        checkCollision(world, player);
+    }
+    render(screen);
+}`
+      },
+      {
+        value: "true",
+        label: "The Airy",
+        code:
+`void update( int delta ) {
+    if ( delta > 0 ) {
+        move( player, delta );
+        checkCollision( world, player );
+    }
+    render( screen );
+}`
+      }
+    ]
+  },
+
+  {
+    id: "AllowShortBlocksOnASingleLine",
+    name: "Short Blocks on Single Line",
+    battleCry: "An empty block. One line or two? Every byte matters.",
+    options: [
+      {
+        value: "Never",
+        label: "The Expander",
+        code:
+`void init() {
+}
+
+while (loading()) {
+}
+
+if (cached) {
+} else {
+    compute();
+}`
+      },
+      {
+        value: "Always",
+        label: "The Collapser",
+        code:
+`void init() {}
+
+while (loading()) {}
+
+if (cached) {} else {
+    compute();
+}`
+      }
+    ]
+  },
+
+  {
+    id: "SpaceAfterCStyleCast",
+    name: "Space After C-Style Cast",
+    battleCry: "The C cast: a relic of power. Does a space follow the closing paren?",
+    options: [
+      {
+        value: "false",
+        label: "The Caster",
+        code:
+`void* buffer = (void*)rawPtr;
+int count = (int)floatValue;
+char ch = (char)code;
+auto fn = (CallbackFn)lookup(name);`
+      },
+      {
+        value: "true",
+        label: "The Spacer",
+        code:
+`void* buffer = (void*) rawPtr;
+int count = (int) floatValue;
+char ch = (char) code;
+auto fn = (CallbackFn) lookup(name);`
+      }
+    ]
+  },
+
+  // ============================================================
+  // 3 FIGHTERS -- The Showdowns
+  // ============================================================
+
+  {
+    id: "IndentWidth",
+    name: "Indent Width",
+    battleCry: "How deep do you indent? Choose wisely. There is no going back.",
+    options: [
+      {
+        value: "2",
+        label: "The Minimalist",
+        code:
+`class Logger {
+  void log(const std::string& msg) {
+    if (!msg.empty()) {
+      std::cout << msg << std::endl;
+    }
+  }
+};`
+      },
+      {
+        value: "4",
+        label: "The Classic",
+        code:
+`class Logger {
+    void log(const std::string& msg) {
+        if (!msg.empty()) {
+            std::cout << msg << std::endl;
+        }
+    }
+};`
+      },
+      {
+        value: "8",
+        label: "The Kernel Warrior",
+        code:
+`class Logger {
+        void log(const std::string& msg) {
+                if (!msg.empty()) {
+                        std::cout << msg << std::endl;
+                }
+        }
+};`
+      }
+    ]
+  },
+
+  {
+    id: "ColumnLimit",
+    name: "Column Limit",
+    battleCry: "How wide is your battlefield? Every character counts.",
+    options: [
+      {
+        value: "80",
+        label: "The Traditionalist",
+        code:
+`auto result = database.query(
+    tableName, primaryKey, columnList,
+    filterExpression, sortOrder,
+    pageSize, offsetValue);`
+      },
+      {
+        value: "100",
+        label: "The Modernist",
+        code:
+`auto result = database.query(tableName, primaryKey, columnList,
+                              filterExpression, sortOrder,
+                              pageSize, offsetValue);`
+      },
+      {
+        value: "120",
+        label: "The Ultrawide",
+        code:
+`auto result = database.query(tableName, primaryKey, columnList, filterExpression, sortOrder,
+                              pageSize, offsetValue);`
+      }
+    ]
+  },
+
+  {
+    id: "PointerAlignment",
+    name: "Pointer Alignment",
+    battleCry: "int* p or int *p? The pointer points at YOU.",
+    options: [
+      {
+        value: "Left",
+        label: "The Type Hugger",
+        code:
+`int* count = nullptr;
+const std::string* name = getName();
+char* buffer = allocate(1024);
+void* data = reinterpret_cast<void*>(ptr);`
+      },
+      {
+        value: "Right",
+        label: "The Name Hugger",
+        code:
+`int *count = nullptr;
+const std::string *name = getName();
+char *buffer = allocate(1024);
+void *data = reinterpret_cast<void *>(ptr);`
+      },
+      {
+        value: "Middle",
+        label: "The Centrist",
+        code:
+`int * count = nullptr;
+const std::string * name = getName();
+char * buffer = allocate(1024);
+void * data = reinterpret_cast<void *>(ptr);`
+      }
+    ]
+  },
+
+  {
+    id: "AllowShortFunctionsOnASingleLine",
+    name: "Short Functions on Single Line",
+    battleCry: "One line or three? The getters demand an answer.",
+    options: [
+      {
+        value: "None",
+        label: "The Expander",
+        code:
+`class Widget {
+    int width() {
+        return width_;
+    }
+    int height() {
+        return height_;
+    }
+    bool empty() {
+        return size_ == 0;
+    }
+};`
+      },
+      {
+        value: "All",
+        label: "The Compressor",
+        code:
+`class Widget {
+    int width() { return width_; }
+    int height() { return height_; }
+    bool empty() { return size_ == 0; }
+};`
+      },
+      {
+        value: "Empty",
+        label: "The Pragmatist",
+        code:
+`class Widget {
+    int width() {
+        return width_;
+    }
+    int height() {
+        return height_;
+    }
+    void reset() {}
+};`
+      }
+    ]
+  },
+
+  {
     id: "BreakConstructorInitializers",
     name: "Break Constructor Initializers",
     battleCry: "The colon, the comma, the initializer. Where does the break fall?",
@@ -699,171 +827,6 @@ protected:
   },
 
   {
-    id: "AlignOperands",
-    name: "Align Operands",
-    battleCry: "Multi-line expressions. Do the operators line up or let go?",
-    options: [
-      {
-        value: "DontAlign",
-        label: "The Freeform",
-        code:
-`bool isVisible =
-    position.x >= viewport.left &&
-    position.x <= viewport.right &&
-    position.y >= viewport.top &&
-    position.y <= viewport.bottom;`
-      },
-      {
-        value: "Align",
-        label: "The Lockstep",
-        code:
-`bool isVisible =
-    position.x >= viewport.left &&
-    position.x <= viewport.right &&
-    position.y >= viewport.top &&
-    position.y <= viewport.bottom;`
-      }
-    ]
-  },
-
-  {
-    id: "BreakBeforeTernaryOperators",
-    name: "Break Before Ternary Operators",
-    battleCry: "The ternary splits. Does the question mark lead or follow?",
-    options: [
-      {
-        value: "true",
-        label: "The Leader",
-        code:
-`auto result = isReady()
-                  ? computeResult(data)
-                  : getDefault();
-
-auto color = score > 90
-                 ? Color::Gold
-                 : score > 50
-                       ? Color::Silver
-                       : Color::Bronze;`
-      },
-      {
-        value: "false",
-        label: "The Trailer",
-        code:
-`auto result = isReady() ?
-                  computeResult(data) :
-                  getDefault();
-
-auto color = score > 90 ?
-                 Color::Gold :
-                 score > 50 ?
-                     Color::Silver :
-                     Color::Bronze;`
-      }
-    ]
-  },
-
-  {
-    id: "SortIncludes",
-    name: "Sort Includes",
-    battleCry: "Your includes. Alphabetical discipline or hand-curated order?",
-    options: [
-      {
-        value: "Never",
-        label: "The Curator",
-        code:
-`#include "player.h"
-#include "engine.h"
-#include "world.h"
-#include <memory>
-#include <vector>
-#include <string>
-#include <iostream>
-#include <algorithm>`
-      },
-      {
-        value: "CaseSensitive",
-        label: "The Sorter",
-        code:
-`#include <algorithm>
-#include <iostream>
-#include <memory>
-#include <string>
-#include <vector>
-#include "engine.h"
-#include "player.h"
-#include "world.h"`
-      }
-    ]
-  },
-
-  {
-    id: "SpacesInParentheses",
-    name: "Spaces In Parentheses",
-    battleCry: "Parentheses: cozy or roomy? The spaces within decide.",
-    options: [
-      {
-        value: "false",
-        label: "The Snug",
-        code:
-`void update(int delta) {
-    if (delta > 0) {
-        move(player, delta);
-        checkCollision(world, player);
-    }
-    render(screen);
-}`
-      },
-      {
-        value: "true",
-        label: "The Airy",
-        code:
-`void update( int delta ) {
-    if ( delta > 0 ) {
-        move( player, delta );
-        checkCollision( world, player );
-    }
-    render( screen );
-}`
-      }
-    ]
-  },
-
-  {
-    id: "AllowShortBlocksOnASingleLine",
-    name: "Short Blocks on Single Line",
-    battleCry: "An empty block. One line or two? Every byte matters.",
-    options: [
-      {
-        value: "Never",
-        label: "The Expander",
-        code:
-`void init() {
-}
-
-while (loading()) {
-}
-
-if (cached) {
-} else {
-    compute();
-}`
-      },
-      {
-        value: "Always",
-        label: "The Collapser",
-        code:
-`void init() {}
-
-while (loading()) {}
-
-if (cached) {} else {
-    compute();
-}`
-      }
-    ]
-  },
-
-  {
     id: "ContinuationIndentWidth",
     name: "Continuation Indent Width",
     battleCry: "When a line wraps, how far does it drift? Set the continuation depth.",
@@ -910,28 +873,78 @@ if (player.isAlive()
     ]
   },
 
+  // ============================================================
+  // 4 FIGHTERS -- The Grand Finale
+  // ============================================================
+
   {
-    id: "SpaceAfterCStyleCast",
-    name: "Space After C-Style Cast",
-    battleCry: "The C cast: a relic of power. Does a space follow the closing paren?",
+    id: "BreakBeforeBraces",
+    name: "Break Before Braces",
+    battleCry: "Where do the braces go? Friendships have ended over less.",
     options: [
       {
-        value: "false",
-        label: "The Caster",
+        value: "Attach",
+        label: "The Attacher",
         code:
-`void* buffer = (void*)rawPtr;
-int count = (int)floatValue;
-char ch = (char)code;
-auto fn = (CallbackFn)lookup(name);`
+`class Engine {
+  void start() {
+    if (fuel > 0) {
+      ignite();
+    } else {
+      refuel();
+    }
+  }
+};`
       },
       {
-        value: "true",
-        label: "The Spacer",
+        value: "Allman",
+        label: "The Allman",
         code:
-`void* buffer = (void*) rawPtr;
-int count = (int) floatValue;
-char ch = (char) code;
-auto fn = (CallbackFn) lookup(name);`
+`class Engine
+{
+  void start()
+  {
+    if (fuel > 0)
+    {
+      ignite();
+    }
+    else
+    {
+      refuel();
+    }
+  }
+};`
+      },
+      {
+        value: "Stroustrup",
+        label: "The Stroustrup",
+        code:
+`class Engine {
+  void start()
+  {
+    if (fuel > 0) {
+      ignite();
+    }
+    else {
+      refuel();
+    }
+  }
+};`
+      },
+      {
+        value: "Linux",
+        label: "The Penguin",
+        code:
+`class Engine {
+  void start()
+  {
+    if (fuel > 0) {
+      ignite();
+    } else {
+      refuel();
+    }
+  }
+};`
       }
     ]
   }

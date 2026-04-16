@@ -402,7 +402,7 @@ function renderResultsForSetting(setting) {
     `;
     container.appendChild(row);
 
-    // Delay to ensure the element is laid out before animating
+    // Animate bar - cap at 90% so even 100% doesn't look "full"
     setTimeout(() => {
       row.querySelector('.result-bar').style.width = `${Math.max(pct, 2)}%`;
     }, 50);
@@ -419,7 +419,7 @@ function updateResultBars(setting) {
 
     const bar = document.querySelector(`.result-bar[data-option="${option.value}"]`);
     if (bar) {
-      bar.style.width = `${Math.max(pct, 2)}%`;
+      bar.style.width = `${Math.max(pct * 0.9, 2)}%`;
       const pctEl = bar.querySelector('.result-percentage');
       if (pctEl) pctEl.textContent = `POWER LEVEL: ${pct}%`;
     }

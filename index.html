@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLANGBOWL: DIFFWARS</title>
+
+  <!-- Arcade Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <!-- Syntax Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ==================== TITLE SCREEN ==================== -->
+    <section id="screen-title" class="screen active">
+      <div class="particles" aria-hidden="true"></div>
+      <div class="title-content">
+        <h1 class="game-title">
+          <span class="title-clang">CLANG</span><span class="title-bowl">BOWL</span>
+        </h1>
+        <h2 class="game-subtitle">DIFFWARS</h2>
+        <p class="title-tagline">25 ROUNDS. NO MERCY. ONE FORMAT FILE.</p>
+        <div class="tagline-rotator">
+          <p class="rotating-tagline"></p>
+        </div>
+        <div class="kill-counter">
+          <span class="counter-label">JUDGMENTS RENDERED</span>
+          <span class="counter-value" id="total-votes-display">0</span>
+        </div>
+        <button id="btn-enter" class="btn-arcade btn-enter">
+          ENTER THE ARENA
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ROUND INTRO SPLASH ==================== -->
+    <section id="screen-round-intro" class="screen">
+      <div class="round-intro-content">
+        <div class="round-number-splash" id="round-number-splash">ROUND 1</div>
+        <div class="round-setting-splash" id="round-setting-splash"></div>
+        <div class="round-battlecry" id="round-battlecry"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FIGHT SCREEN ==================== -->
+    <section id="screen-fight" class="screen">
+      <div class="fight-header">
+        <div class="round-tracker" id="round-tracker"></div>
+        <div class="round-info">
+          <span class="round-label" id="round-label">ROUND 1 OF 25</span>
+          <span class="setting-name" id="setting-name"></span>
+        </div>
+      </div>
+
+      <div class="fight-arena" id="fight-arena">
+        <!-- Fighter panels injected by JS -->
+      </div>
+
+      <!-- Results overlay (hidden until vote cast) -->
+      <div class="results-overlay hidden" id="results-overlay">
+        <div class="results-title">RESULTS</div>
+        <div class="results-bars" id="results-bars"></div>
+      </div>
+
+      <div class="fight-footer hidden" id="fight-footer">
+        <button id="btn-next" class="btn-arcade btn-next">
+          NEXT BATTLE &raquo;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VICTORY SCREEN ==================== -->
+    <section id="screen-victory" class="screen">
+      <div class="victory-content">
+        <h1 class="victory-title">ALL BATTLES COMPLETE</h1>
+        <p class="victory-subtitle">The arena has spoken. Your format file is forged.</p>
+
+        <div class="champion-roster" id="champion-roster">
+          <!-- Fighter cards injected by JS -->
+        </div>
+
+        <div class="format-reveal">
+          <h2 class="scroll-title">THE SACRED FORMAT FILE</h2>
+          <pre class="format-output"><code id="format-output"></code></pre>
+        </div>
+
+        <div class="victory-stats" id="victory-stats"></div>
+
+        <div class="victory-actions">
+          <button id="btn-download" class="btn-arcade btn-download">
+            CLAIM YOUR FORMAT FILE
+          </button>
+          <button id="btn-restart" class="btn-arcade btn-restart">
+            FIGHT AGAIN
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- K.O. Flash overlay -->
+    <div class="ko-flash hidden" id="ko-flash">K.O.!</div>
+
+  </div>
+
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

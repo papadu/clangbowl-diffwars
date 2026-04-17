@@ -621,6 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
   listenToTotalVotes();
 
   document.getElementById('btn-enter').addEventListener('click', startGame);
+  document.getElementById('btn-results').addEventListener('click', () => { stopTaglineRotator(); showVictory(); });
   document.getElementById('btn-next').addEventListener('click', goToNextRound);
   document.getElementById('btn-download').addEventListener('click', downloadFormatFile);
   document.getElementById('btn-restart').addEventListener('click', restartGame);

@@ -175,6 +175,13 @@ body {
   text-shadow: 0 0 10px rgba(255, 51, 68, 0.4);
 }
 
+.title-buttons {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
 .arena-status {
   font-family: var(--font-arcade);
   font-size: 0.5rem;
